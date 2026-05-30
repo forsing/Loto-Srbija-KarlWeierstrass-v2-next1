@@ -1,0 +1,83 @@
+3_KarlWeierstrass_NEXT1_2a3b — Brownovo kretanje + ACF (POGODNO)
+============================================================
+
+KORAK 1: Weierstrass-ova funkcija nad svih izvucenih kombinacija
+
+  CSV izvucenih:        /Users/4c/Desktop/GHQ/data/loto7_4624_k43.csv
+  Ucitano izvlacenja:    4624
+  C(39,7):              15,380,937
+  f(t) = lex-indeks izvucene kombinacije u skupu svih 39C7
+
+
+============================================================
+KORAK 2a3b: Aparat 2a Brownovo kretanje + Test 3b Autokorelacija (ACF)
+============================================================
+
+  PNG:                  /Users/4c/Desktop/GHQ/KarlWeierstrass/3_KarlWeierstrass_NEXT1_2a3b.png
+
+ACF nad centriranim Brown inkrementima:
+  max lag               = 60
+  95% band              = +/-0.028827
+  max |ACF|             = 0.501893
+  znacajnih lagova      = 9/60
+  Ljung-Box h           = 20
+  Ljung-Box Q           = 1187.837821
+  Ljung-Box p           = 0.000000
+
+Shuffled max |ACF| referenca:
+  runs                  = 200
+  mean                  = 0.037317
+  std                   = 0.005234
+  z                     = 88.765007
+  p(shuffled >= obs)    = 0.000000
+  interpret.            = postoji ACF signal iznad Brown/white-noise reference
+
+Top 10 ACF lagova po apsolutnoj vrednosti:
+  lag                  ACF
+  1            -0.50189288
+  31           -0.04250304
+  3            -0.04044771
+  30            0.03831310
+  4             0.03794345
+  48            0.03452532
+  27           -0.03058343
+  28            0.03053346
+  33            0.02894293
+  22            0.02768463
+
+Vreme KORAKA 2a3b: 0:00:04 (4.3 s)
+Ukupno vreme:       0:00:04 (4.3 s)
+
+============================================================
+PREDIKCIJA 1: NEXT1 / 2a3b / ACF / AR(1) inkremenata
+============================================================
+
+Model:
+  dXc[t+1] ~= rho1 * dXc[t]
+  dXc = dX - mean(dX)
+  lex_next = zadnji_lex + mean(dX) + rho1 * zadnji_dXc
+
+Parametri:
+  rho lag-1 ACF          = -0.50189288
+  mean(dX)               = -2,003.26238373
+  zadnji lex             = 513,114
+  zadnji inkrement       = -2,143,496.00000000
+  zadnji centrirani dX   = -2,141,492.73761627
+  pred. centrirani dX    = 1,074,799.94979286
+  pred. inkrement        = 1,072,796.68740912
+  AR rezidual std        = 5,429,341.34102927
+
+Glavna prognoza:
+  pred. lex float        = 1,585,910.68740912
+  pred. lex              = 1,585,911
+  pred. kombinacija      = (1, 6, 13, 24, 31, 37, 39)
+
+Kandidati oko AR(1) prognoze:
+         z           lex  kombinacija
+     -1.28             1  (1, 2, 3, 4, 5, 6, 7)
+      0.00     1,585,911  (1, 6, 13, 24, 31, 37, 39)
+      0.43     3,920,527  (2, 6, 14, 20, 25, 38, 39)
+      0.84     6,146,557  (3, 8, 9, 17, 23, 30, 37)
+      1.28     8,535,468  (4, 16, 19, 20, 23, 28, 32)
+
+Vreme PREDIKCIJE 1: 0:00:00 (0.0 s)
