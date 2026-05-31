@@ -27,7 +27,7 @@ from scipy import stats
 
 T0 = time.time()
 
-CSV_DRAWS = "/Users/4c/Desktop/GHQ/data/loto7_4624_k43.csv"
+CSV_DRAWS = "data/loto7_4624_k43.csv"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PNG_PATH = os.path.join(HERE, "3_KarlWeierstrass_NEXT1_2a3b.png")
@@ -406,13 +406,13 @@ PREDIKCIJA 1 — NEXT1 / 2a3b / ACF / AR(1) inkremenata
   zadnji inkrement       = -2,143,496.00
   pred. inkrement        = 1,072,796.69
   pred. lex              = 1,585,911
-  pred. kombinacija      = (1, 6, 13, 24, 31, 37, 39)
+  pred. kombinacija      = (1, x, 13, y, 31, z, 39)
   kandidati oko AR(1) prognoze:
     z=-1.28  lex=         1  combo=(1, 2, 3, 4, 5, 6, 7)
-    z= 0.00  lex= 1,585,911  combo=(1, 6, 13, 24, 31, 37, 39)
-    z= 0.43  lex= 3,920,527  combo=(2, 6, 14, 20, 25, 38, 39)
-    z= 0.84  lex= 6,146,557  combo=(3, 8, 9, 17, 23, 30, 37)
-    z= 1.28  lex= 8,535,468  combo=(4, 16, 19, 20, 23, 28, 32)
+    z= 0.00  lex= 1,585,911  combo=(1, x, 13, y, 31, z, 39)
+    z= 0.43  lex= 3,920,527  combo=(2, x, 14, y, 25, z, 39)
+    z= 0.84  lex= 6,146,557  combo=(3, x, 9, y, 23, z, 37)
+    z= 1.28  lex= 8,535,468  combo=(4, x, 19, y, 23, z, 32)
 
 TXT updated → /3_KarlWeierstrass_NEXT1_2a3b.txt
 Vreme PREDIKCIJE 1: 0:00:00 (0.0 s)
